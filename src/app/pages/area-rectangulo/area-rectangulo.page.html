@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Área del Rectángulo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="rectanguloForm">
+    <ion-item>
+      <ion-label position="floating">Base</ion-label>
+      <ion-input type="text" formControlName="base"></ion-input>
+    </ion-item>
+    <ion-item *ngIf="rectanguloForm.get('base')?.invalid && rectanguloForm.get('base')?.touched">
+      <ion-text color="danger">Ingrese un valor numérico válido.</ion-text>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Altura</ion-label>
+      <ion-input type="text" formControlName="altura"></ion-input>
+    </ion-item>
+    <ion-item *ngIf="rectanguloForm.get('altura')?.invalid && rectanguloForm.get('altura')?.touched">
+      <ion-text color="danger">Ingrese un valor numérico válido.</ion-text>
+    </ion-item>
+
+    <ion-button expand="full" class="ion-margin-top" (click)="calcularArea()">Calcular Área</ion-button>
+  </form>
+
+  <div *ngIf="resultado !== null" class="ion-padding">
+    <h2>Resultado: {{ resultado }}</h2>
+  </div>
+</ion-content>
